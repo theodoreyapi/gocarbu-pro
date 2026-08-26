@@ -181,7 +181,7 @@ class _GarageProfileScreenState extends State<GarageProfileScreen> {
             _gFormField('Nom du garage *', 'Garage Express Cocody'),
             const SizedBox(height: 12),
             DropdownButtonFormField<String>(
-              value: 'Multi-services',
+              initialValue: 'Multi-services',
               decoration: InputDecoration(
                 labelText: 'Type de service',
                 filled: true,
@@ -522,7 +522,7 @@ class _GarageProfileScreenState extends State<GarageProfileScreen> {
                 ),
               ),
             ),
-            Switch(value: val, onChanged: cb, activeColor: AppColors.purple),
+            Switch(value: val, onChanged: cb, activeThumbColor: AppColors.purple),
           ],
         ),
       );

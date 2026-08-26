@@ -1,4 +1,6 @@
+import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:gocarbupro/models/auth_model.dart';
 
 class SharedPreferencesHelper {
   // Singleton pattern
@@ -33,16 +35,50 @@ class SharedPreferencesHelper {
   String? getString(String key) {
     return _preferences?.getString(key);
   }
+
   int? getInt(String key) {
     return _preferences?.getInt(key);
   }
+
   double? getDouble(String key) {
     return _preferences?.getDouble(key);
+  }
+
+  // User Session Management
+  static const String _userKey = 'user_data';
+  static const String _stationIdKey = 'station_id';
+
+  Future<void> saveUser(Owner user) async {
+    await saveString(_userKey, jsonEncode(user.toJson()));
+  }
+
+  Owner? getUser() {
+    String? userStr = getString(_userKey);
+    if (userStr != null) {
+      return Owner.fromJson(jsonDecode(userStr));
+    }
+    return null;
+  }
+
+  Future<void> saveStationId(int id) async {
+    await saveInteger(_stationIdKey, id);
+  }
+
+  int? getStationId() {
+    return getInt(_stationIdKey);
+  }
+
+  bool isLoggedIn() {
+    return _preferences?.containsKey(_userKey) ?? false;
   }
 
   // Method to remove a value
   Future<void> remove(String key) async {
     await _preferences?.remove(key);
+  }
+
+  Future<void> logout() async {
+    await remove(_userKey);
   }
 
   // Method to clear all values

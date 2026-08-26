@@ -4,6 +4,7 @@ import '../../../../stations.dart';
 import '../../../../themes/theme.dart';
 import '../../../../widgets/probar.dart';
 import '../../auth/auth.dart';
+import '../../subscription/subscription.dart';
 
 class StationProfileScreen extends StatefulWidget {
   const StationProfileScreen({super.key});
@@ -142,7 +143,14 @@ class _StationProfileScreenState extends State<StationProfileScreen> {
                     const SizedBox(width: 10),
                     Expanded(
                       child: GestureDetector(
-                        onTap: () => toast(context, 'Renouvellement initié'),
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => const SubscriptionPlansScreen(),
+                            ),
+                          );
+                        },
                         child: Container(
                           padding: const EdgeInsets.symmetric(vertical: 10),
                           decoration: BoxDecoration(
@@ -474,7 +482,7 @@ class _StationProfileScreenState extends State<StationProfileScreen> {
                   ),
                 ),
               ),
-              Switch(value: val, onChanged: cb, activeColor: AppColors.orange),
+              Switch(value: val, onChanged: cb, activeThumbColor: AppColors.orange),
             ],
           ),
         ),

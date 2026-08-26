@@ -1,4 +1,4 @@
-package com.example.gocarbupro
+package com.yig.gocarbupro
 
 import io.flutter.embedding.android.FlutterActivity
 

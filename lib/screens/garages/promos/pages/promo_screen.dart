@@ -676,7 +676,7 @@ class GaragePromosScreen extends StatelessWidget {
             ),
             const SizedBox(height: 6),
             DropdownButtonFormField<String>(
-              value: 'Tous les services',
+              initialValue: 'Tous les services',
               decoration: InputDecoration(
                 filled: true,
                 fillColor: AppColors.bg,
@@ -812,7 +812,7 @@ class _PushToggleState extends State<_PushToggle> {
     return Switch(
       value: _enabled,
       onChanged: (v) => setState(() => _enabled = v),
-      activeColor: AppColors.orange,
+      activeThumbColor: AppColors.orange,
     );
   }
 }

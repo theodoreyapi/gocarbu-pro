@@ -12,7 +12,7 @@ String formatCustomDate(String input) {
   final hour = DateFormat('HH').format(dateTime);
   final minute = DateFormat('mm').format(dateTime);
 
-  return '$dayAbbreviation $dayNumber $monthName à ${hour}h${minute}';
+  return '$dayAbbreviation $dayNumber $monthName à ${hour}h$minute';
 }
 
 String formatCustomDateDay(String input) {
@@ -27,7 +27,7 @@ String formatCustomDateDay(String input) {
   final hour = DateFormat('HH').format(dateTime);
   final minute = DateFormat('mm').format(dateTime);
 
-  return '$dayAbbreviation $dayNumber $monthName à ${hour}h${minute}';
+  return '$dayAbbreviation $dayNumber $monthName à ${hour}h$minute';
 }
 
 String formatSmartDate(String inputDateString) {

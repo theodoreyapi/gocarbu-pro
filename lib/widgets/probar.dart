@@ -8,7 +8,7 @@ class ProAppBar extends StatelessWidget implements PreferredSizeWidget {
   final bool showBack;
   final List<Widget>? bottomChips;
 
-  const ProAppBar({
+  const ProAppBar({super.key,
     required this.title,
     required this.subtitle,
     this.actions,

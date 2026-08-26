@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:gocarbupro/themes/theme.dart';
 import 'package:sizer/sizer.dart';
-import 'package:sizer/sizer.dart';
 
 import '../../../../garage.dart';
 import '../../../../widgets/garagebar.dart';
@@ -677,7 +676,7 @@ class GarageDashboard extends StatelessWidget {
             ),
             const SizedBox(height: 6),
             DropdownButtonFormField<String>(
-              value: 'Vidange',
+              initialValue: 'Vidange',
               decoration: InputDecoration(
                 filled: true,
                 fillColor: AppColors.bg,

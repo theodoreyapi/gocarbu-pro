@@ -2,11 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:gocarbupro/constants/constants.dart';
 import 'package:gocarbupro/screens/garages/menu/menu.dart';
+import 'package:gocarbupro/services/auth_service.dart';
 import 'package:gocarbupro/themes/theme.dart';
+import 'package:gocarbupro/utils/utils.dart';
 import 'package:sizer/sizer.dart';
 
 import '../../../../stations.dart';
 import '../../menu/menu.dart';
+import '../auth.dart';
 
 class StationLoginScreen extends StatefulWidget {
   const StationLoginScreen({super.key});
@@ -19,6 +22,16 @@ class _StationLoginScreenState extends State<StationLoginScreen> {
   bool _obscure = true;
   bool _loading = false;
   String _type = 'station';
+
+  final TextEditingController _emailController = TextEditingController();
+  final TextEditingController _passwordController = TextEditingController();
+
+  @override
+  void dispose() {
+    _emailController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
 
   // 🎯 THEME DYNAMIQUE
   Color get primary => _type == 'station' ? AppColors.orange : AppColors.purple;
@@ -161,8 +174,8 @@ class _StationLoginScreenState extends State<StationLoginScreen> {
                         ),
                         SizedBox(height: 6),
                         proTextField(
+                          controller: _emailController,
                           hint: 'contact@mastation.ci',
-                          initialValue: 'demo@total-cocody.ci',
                           type: TextInputType.emailAddress,
                           borderColor: _type == 'station'
                               ? AppColors.orange
@@ -178,57 +191,48 @@ class _StationLoginScreenState extends State<StationLoginScreen> {
                           ),
                         ),
                         SizedBox(height: 6),
-                        TextFormField(
+                        proTextField(
+                          controller: _passwordController,
                           obscureText: _obscure,
-                          initialValue: 'password',
-                          decoration: InputDecoration(
-                            hintText: '••••••••',
-                            filled: true,
-                            fillColor: AppColors.bg,
-                            suffixIcon: IconButton(
-                              icon: Icon(
-                                _obscure
-                                    ? Icons.visibility_off_outlined
-                                    : Icons.visibility_outlined,
-                                size: 20,
-                              ),
-                              onPressed: () =>
-                                  setState(() => _obscure = !_obscure),
+                          hint: '••••••••',
+                          borderColor: _type == 'station'
+                              ? AppColors.orange
+                              : AppColors.purple,
+                          suffixIcon: IconButton(
+                            icon: Icon(
+                              _obscure
+                                  ? Icons.visibility_off_outlined
+                                  : Icons.visibility_outlined,
+                              size: 20,
                             ),
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(3.w),
-                              borderSide: BorderSide(color: AppColors.border),
-                            ),
-                            enabledBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(3.w),
-                              borderSide: BorderSide(color: AppColors.border),
-                            ),
-                            focusedBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(3.w),
-                              borderSide: BorderSide(
-                                color: _type == 'station'
-                                    ? AppColors.orange
-                                    : AppColors.purple,
-                                width: 1.5,
-                              ),
-                            ),
-                            contentPadding: EdgeInsets.symmetric(
-                              horizontal: 14,
-                              vertical: 12,
-                            ),
+                            onPressed: () =>
+                                setState(() => _obscure = !_obscure),
                           ),
                         ),
                         SizedBox(height: 8),
                         Align(
                           alignment: .centerRight,
-                          child: Text(
-                            'Mot de passe oublié ?',
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: _type == 'station'
-                                  ? AppColors.orange
-                                  : AppColors.purple,
-                              fontWeight: FontWeight.w500,
+                          child: GestureDetector(
+                            onTap: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder:
+                                      (_) => ForgotPasswordScreen(
+                                        initialType: _type,
+                                      ),
+                                ),
+                              );
+                            },
+                            child: Text(
+                              'Mot de passe oublié ?',
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: _type == 'station'
+                                    ? AppColors.orange
+                                    : AppColors.purple,
+                                fontWeight: FontWeight.w500,
+                              ),
                             ),
                           ),
                         ),
@@ -238,22 +242,52 @@ class _StationLoginScreenState extends State<StationLoginScreen> {
                           onTap: _loading
                               ? null
                               : () async {
+                                  if (_emailController.text.isEmpty ||
+                                      _passwordController.text.isEmpty) {
+                                    toast(
+                                      context,
+                                      "Veuillez remplir tous les champs",
+                                      success: false,
+                                    );
+                                    return;
+                                  }
+
                                   setState(() => _loading = true);
 
-                                  await Future.delayed(
-                                    Duration(milliseconds: 800),
+                                  final response = await AuthService.login(
+                                    email: _emailController.text.trim(),
+                                    password: _passwordController.text,
+                                    type: _type,
                                   );
+
+                                  setState(() => _loading = false);
 
                                   if (!mounted) return;
 
-                                  Navigator.pushReplacement(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (_) => _type == 'station'
-                                          ? StationMainScreen()
-                                          : GarageMainScreen(),
-                                    ),
-                                  );
+                                  if (response.success &&
+                                      response.data != null) {
+                                    // Sauvegarder l'utilisateur en session
+                                    await SharedPreferencesHelper().saveUser(
+                                      response.data!.owner,
+                                    );
+
+                                    toast(context, response.message);
+
+                                    Navigator.pushReplacement(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (_) => _type == 'station'
+                                            ? StationMainScreen()
+                                            : GarageMainScreen(),
+                                      ),
+                                    );
+                                  } else {
+                                    toast(
+                                      context,
+                                      response.message,
+                                      success: false,
+                                    );
+                                  }
                                 },
                           child: Container(
                             width: double.infinity,
@@ -277,7 +311,7 @@ class _StationLoginScreenState extends State<StationLoginScreen> {
                           ),
                         ),
                         SizedBox(height: 16),
-                        Center(
+                        /* Center(
                           child: RichText(
                             text: TextSpan(
                               style: TextStyle(
@@ -298,7 +332,7 @@ class _StationLoginScreenState extends State<StationLoginScreen> {
                               ],
                             ),
                           ),
-                        ),
+                        ),*/
                       ],
                     ),
                   ),

@@ -253,7 +253,7 @@ class _GarageServicesScreenState extends State<GarageServicesScreen> {
                                   value: _actif[service]!,
                                   onChanged: (v) =>
                                       setState(() => _actif[service] = v),
-                                  activeColor: AppColors.purple,
+                                  activeThumbColor: AppColors.purple,
                                 ),
                               ],
                             ),

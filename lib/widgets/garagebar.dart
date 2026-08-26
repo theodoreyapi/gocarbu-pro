@@ -8,7 +8,7 @@ class GarageAppBar extends StatelessWidget implements PreferredSizeWidget {
   final bool showBack;
   final List<Widget>? bottomChips;
 
-  const GarageAppBar({
+  const GarageAppBar({super.key,
     required this.title,
     required this.subtitle,
     this.actions,

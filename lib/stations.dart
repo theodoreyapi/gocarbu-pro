@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:gocarbupro/themes/theme.dart';
 import 'package:sizer/sizer.dart';
-import 'package:sizer/sizer.dart';
-import 'package:sizer/sizer.dart';
 
 Widget chip(String label, {Color? dotColor}) => Container(
   margin: const EdgeInsets.only(right: 8),
@@ -123,7 +121,7 @@ Widget proToggle(String label, bool value, ValueChanged<bool> onChanged) =>
           Switch(
             value: value,
             onChanged: onChanged,
-            activeColor: AppColors.orange,
+            activeThumbColor: AppColors.orange,
           ),
         ],
       ),
@@ -135,15 +133,21 @@ Widget proTextField({
   TextInputType type = TextInputType.text,
   Color? borderColor,
   int maxLines = 1,
+  TextEditingController? controller,
+  bool obscureText = false,
+  Widget? suffixIcon,
 }) => TextFormField(
+  controller: controller,
+  obscureText: obscureText,
   keyboardType: type,
   maxLines: maxLines,
-  initialValue: initialValue,
+  initialValue: controller != null ? null : initialValue,
   decoration: InputDecoration(
     hintText: hint,
     hintStyle: TextStyle(color: Color(0xFFAAAAAA)),
     filled: true,
     fillColor: AppColors.bg,
+    suffixIcon: suffixIcon,
     border: OutlineInputBorder(
       borderRadius: BorderRadius.circular(3.w),
       borderSide: BorderSide(color: AppColors.border),

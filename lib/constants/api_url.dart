@@ -5,101 +5,77 @@ class ApiUrls {
   static const bool change = false;
 
   // Base URL
-  static const baseUrlProd = "http://candidat.aptiotalent.com/api";
-  static const baseUrlTest = "http://opassage.sodalite-consulting.com/api";
+  static const baseUrlProd = "http://candidat.aptiotalent.com/api/v1/gocarbu/pro";
+  static const baseUrlTest = "https://gocarbu.afrolia-ci.com/api/v1/gocarbu/pro";
 
   // Pour obtenir la bonne base URL
   static String get baseUrl => change ? baseUrlProd : baseUrlTest;
 
   // base des api
   static String get auth => "$baseUrl/auth";
-  static String get users => "$baseUrl/users";
-  static String get hotels => "$baseUrl/hotels";
-  static String get reservations => "$baseUrl/reservations";
-  static String get promos => "$baseUrl/promos";
-  static String get favorites => "$baseUrl/favorites";
-  static String get subscriptions => "$baseUrl/subscriptions";
-  static String get notifications => "$baseUrl/notifications";
-  static String get politique => "$baseUrl/politique";
-  static String get reviews => "$baseUrl/reviews";
+  static String get subscription => "$baseUrl/subscription";
+  static String get stations => "$subscription/stations";
+  static String get garages => "$subscription/garages";
+  static String get states => "$subscription/stats";
 
   // Authentification
-  static String get postAuthLogin => "$auth/login";
-  static String get postAuthRegister => "$auth/register";
-  static String get postAuthRegisterOne => "$auth/register-one";
-  static String get postAuthLogout => "$auth/logout";
-  static String get postAuthUpdate => "$auth/update/";
-  static String get postAuthForgot => "$auth/password/forgot";
-  static String get postAuthReset => "$auth/password/reset";
-  static String get postAuthVerifOtp => "$auth/password/otp";
-  static String get postAuthResend => "$auth/resend/otp";
+  static String get postLogin => "$auth/login";
+  static String get postForgotPassword => "$auth/forgot-password";
+  static String get postVerifyOtp => "$auth/verify-otp";
+  static String get postResetPassword => "$auth/reset-password";
 
-  // User profile
-  static String get getUserProfile => "$users/profile/";
-  static String get putUserUpdateProfile => "$users/profile/";
-  static String get putUserChangePasswordProfile => "$users/password/";
-  static String get deleteUserAccountProfile => "$users/account/";
-  static String get putUserUpdateCodeProfile => "$users/code";
-  static String get postUserCodeCheckProfile => "$users/code/check";
+  // Stations
+  static String getListStation(int idOwner) => "$stations?idOwner=$idOwner";
+  static String getDetailStation(int idOwner, int idStation) => "$stations/$idStation?idOwner=$idOwner";
+  static String putUpdateStation(int idOwner, int idStation) => "$stations/$idStation?idOwner=$idOwner";
+  static String putUpdatePhotoStation(int idOwner, int idStation) => "$stations/$idStation/photos?idOwner=$idOwner";
+  static String putUpdateServicesStation(int idOwner, int idStation) => "$stations/$idStation/services?idOwner=$idOwner";
+  static String putUpdateHoursStation(int idOwner, int idStation) => "$stations/$idStation/hours?idOwner=$idOwner";
+  static String getPricesStation(int idOwner, int idStation) => "$stations/$idStation/prices?idOwner=$idOwner";
+  static String putUpdatePricesStation(int idOwner, int idStation, String fuelType) => "$stations/$idStation/prices/$fuelType?idOwner=$idOwner";
+  static String putUpdateAllPricesStation(int idOwner, int idStation) => "$stations/$idStation/prices?idOwner=$idOwner";
+  static String getHistoryPricesStation(int idOwner, int idStation) => "$stations/$idStation/prices/history?idOwner=$idOwner";
+  static String getListPromotionStation(int idOwner, int idStation) => "$stations/$idStation/promotions?idOwner=$idOwner";
+  static String postCreatePromotionStation(int idOwner, int idStation) => "$stations/$idStation/promotions?idOwner=$idOwner";
+  static String putUpdatePromotionStation(int idOwner, int idStation, int idPromotion) => "$stations/$idStation/promotions/$idPromotion?idOwner=$idOwner";
+  static String deletePromotionStation(int idOwner, int idStation, int idPromotion) => "$stations/$idStation/promotions/$idPromotion?idOwner=$idOwner";
+  static String patchTogglePromotionStation(int idStationOwner, int idStation, int idPromotion) => "$stations/$idStation/promotions/$idPromotion?id_station_owner=$idStationOwner";
 
-  // Hotel & Rooms
-  static String get getHotelAll => hotels;
-  static String get getHotelDetail => "$hotels/";
-  static String get postHotelSearch => "$hotels/search";
-  static String get postHotelCreate => hotels;
-  static String get putHotelUpdate => "$hotels/";
-  static String get deleteHotel => "$hotels/";
-  static String get getHotelRoom => "$hotels/{hotel_id}/rooms";
-  static String get getRoomDetail => "$hotels/rooms/";
-  static String get getRoomAll => "$hotels/rooms";
-  static String get postRoomCreate => "$hotels/rooms";
-  static String get deleteRoom => "$hotels/rooms/";
-  static String get putRoomUpdate => "$hotels/rooms/";
-  static String get patchRoomAvailability => "$hotels/rooms/{id}/availability";
+  // Garages
+  static String getListGarage(int idOwner) => "$garages?idOwner=$idOwner";
+  static String getDetailGarage(int idOwner, int idGarage) => "$garages/$idGarage?idOwner=$idOwner";
+  static String putUpdateGarage(int idOwner, int idGarage) => "$garages/$idGarage?idOwner=$idOwner";
+  static String putUpdatePhotoGarage(int idOwner, int idGarage) => "$garages/$idGarage/photos?idOwner=$idOwner";
+  static String putUpdateServicesGarage(int idOwner, int idGarage) => "$garages/$idGarage/services?idOwner=$idOwner";
+  static String putUpdateHoursGarage(int idOwner, int idGarage) => "$garages/$idGarage/hours?idOwner=$idOwner";
+  static String getListPromotionGarage(int idOwner, int idGarage) => "$garages/$idGarage/promotions?idOwner=$idOwner";
+  static String postCreatePromotionGarage(int idOwner, int idGarage) => "$garages/$idGarage/promotions?idOwner=$idOwner";
+  static String putUpdatePromotionGarage(int idOwner, int idGarage, int idPromotion) => "$garages/$idGarage/promotions/$idPromotion?idOwner=$idOwner";
+  static String deletePromotionGarage(int idOwner, int idGarage, int idPromotion) => "$garages/$idGarage/promotions/$idPromotion?idOwner=$idOwner";
+  static String patchTogglePromotionGarage(int idGarageOwner, int idGarage, int idPromotion) => "$garages/$idGarage/promotions/$idPromotion?id_gara_owner=$idGarageOwner";
 
-  // Reservations and Payments
-  static String get postReservationCreate => reservations;
-  static String get getReservation => "$reservations/";
-  static String get postReservationSearch => "$reservations/search";
-  static String get deleteReservation => "$reservations/";
-  static String get getReservationRoomManager => "$reservations/";
-  static String get patchReservationConfirmManager => "$reservations/{id}/confirm";
-  static String get patchReservationCancelManager => "$reservations/{id}/cancel";
-  static String get postReservationPaymentInitial => "$reservations/payments/initiate";
-  static String get postReservationPaymentCallback => "$reservations/payments/callback";
-  static String get getReservationPayment => "$reservations/payments/";
+  // profile
+  static String getProfile(int idUser) => "$subscription/profile/$idUser";
+  static String get putUpdateProfile => "$subscription/profile";
+  static String get postUpdateProfileAvatar => "$subscription/profile/avatar";
+  static String get postAddFcmToken => "$subscription/fcm-token";
+  static String deleteAccountProfile(int idUser) => "$subscription/account/$idUser";
+  static String getFirstSubscriptionProfile(int idUser) => "$subscription/subscription/$idUser";
 
-  // Promo Codes
-  static String get getPromoCheck => "$promos/check/";
+  // states
+  static String getDashboardStationStats(int idOwner) => "$states/overview?id_station_owner=$idOwner";
+  static String getDashboardGarageStats(int idOwner) => "$states/overview?id_gara_owner=$idOwner";
+  static String getStationStats(int idOwner, int idStation) => "$states/stations/$idStation?idOwner=$idOwner";
+  static String getGarageStats(int idOwner, int idGarage) => "$states/garages/$idGarage?idOwner=$idOwner";
+  static String getAdvancedGarageStats(int idOwner, String period) => "$states/advanced?id_garage_owner=$idOwner&period=$period";
+  static String getAdvancedStationStats(int idOwner, String period) => "$states/advanced?id_station_owner=$idOwner&period=$period";
+  static String getReviewStationStats(int idOwner, int status, int limit, int page) => "$states/reviews?id_station_owner=$idOwner&approved=$status&limit=$limit&page=$page";
+  static String getReviewGarageStats(int idOwner, int status, int limit, int page) => "$states/reviews?id_garage_owner=$idOwner&approved=$status&limit=$limit&page=$page";
 
-  // Favorites
-  static String get getFavorite => "$favorites/";
-  static String get postFavoriteCreate => favorites;
-  static String get deleteFavorite => favorites;
-
-  // Subscriptions
-  static String get getSubscriptionsAll => subscriptions;
-  static String get postSubscriptionsSubscribe => "$subscriptions/subscribe";
-  static String get getSubscriptionsByUser => "$subscriptions/me/";
-  static String get postSubscriptionsCancel => "$subscriptions/cancel";
-  static String get postSubscriptionsInitial => "$subscriptions/payments/initiate";
-  static String get postSubscriptionsCallback => "$subscriptions/payments/callback";
-  static String get getSubscriptionsPayment => "$subscriptions/payments/history/";
-
-  // Notifications
-  static String get getNotificationUser => "$notifications/";
-  static String get postNotificationMark => "$notifications/mark-as-read";
-  static String get deleteNotification => "$notifications/mark-as-read";
-
-  // Politiques
-  static String get getMention => "$politique/mention";
-  static String get getSecurity => "$politique/security";
-  static String get getCondition => "$politique/condition";
-
-  // Reviews
-  static String get getReviews => "$reviews/hotel/";
-  static String get postReviewsAdd => "$reviews/hotel/";
-  static String get deleteReviews => "$reviews/hotel/";
-
-
+  // subscription
+  static String get getPlanSubscription => "$subscription/subscription/plans";
+  static String get postInitiateSubscription => "$subscription/subscription/initiate";
+  static String get postCancelSubscription => "$subscription/subscription/cancel";
+  static String getCurrentSubscription(String user, int idUser) => "$subscription/subscription/current?$user=$idUser";
+  static String getHistorySubscriptionPayment(String user, int idUser, int limit, int page) => "$subscription/subscription/history?$user=$idUser&limit=$limit&page=$page";
 }
